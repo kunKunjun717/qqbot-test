@@ -1,0 +1,148 @@
+# QQ 小号机器人本机配置模板
+#
+# 用法：
+#   1. 复制本文件为 config.local.toml。
+#   2. 只填写真实的业务配置；API key、令牌等写入 secrets.local.env。
+#   3. 不要把 config.local.toml、secrets.local.env 或 data/ 提交到代码仓库。
+#
+# 本模板不包含任何真实 QQ 号、令牌或 API key。
+# 未特别说明的数值为示例默认值；标注“必填”的项必须由你填写。
+
+schema_version = 1
+
+[secrets]
+# 程序从该文件读取以下环境变量：
+#   DEEPSEEK_API_KEY、QWEN_API_KEY、ONEBOT_ACCESS_TOKEN、
+#   STICKER_SEARCH_API_KEY（可选）
+# 密钥真实值只写在该文件中，不写进本配置。
+env_file = "secrets.local.env"
+
+[bot]
+# 机器人 QQ 小号；0 表示尚未配置。
+qq = 0
+
+# 主人 QQ 号白名单；为空时所有主人特权操作都不启用。
+# 示例：owner_qqs = [123456789]
+owner_qqs = []
+
+# 暂停后，普通聊天、自动表情包和 @ 传话停止；
+# 主人私聊中的查询、恢复等控制指令仍需可用。
+paused = false
+
+# 上下文、摘要、用量、日志和审计数据所在目录。
+data_dir = "data"
+
+[onebot]
+# NapCat / OneBot 兼容框架的 WebSocket 地址，按实际部署修改。
+ws_url = "ws://127.0.0.1:3001"
+
+# 访问令牌来自 secrets.local.env 的 ONEBOT_ACCESS_TOKEN，不在此处填写。
+
+# 断线重连间隔与单次请求超时，单位均为秒。
+reconnect_seconds = 5
+request_timeout_seconds = 15
+
+[access]
+# 群聊白名单；为空时不在任何群响应。
+group_whitelist = []
+
+# 私聊好友白名单；为空时只允许主人私聊。
+friend_whitelist = []
+
+# 群聊唤醒词；为空时只有 @ 机器人才能触发。
+wake_words = []
+
+[style]
+# 主人手写风格卡的路径；留空表示尚未配置，
+# 机器人使用中性、简洁的默认风格并提示主人配置。
+# 示例：card_path = "styles/default.md"
+card_path = ""
+
+[model]
+# 主聊天模型与备用聊天模型。
+primary = "deepseek"
+fallback = "qwen"
+
+# 调用失败时的最大重试次数；超过后应有限失败，不得无限重试。
+max_retries = 2
+request_timeout_seconds = 60
+
+[model.deepseek]
+base_url = "https://api.deepseek.com"
+# 模型 ID 以 DeepSeek 控制台为准。
+chat_model = "deepseek-chat"
+# API key 来自 secrets.local.env 的 DEEPSEEK_API_KEY。
+
+[model.qwen]
+base_url = "https://dashscope.aliyuncs.com/compatible-mode/v1"
+# 千问同时用于视觉理解和备用聊天；模型 ID 以阿里云百炼控制台为准。
+chat_model = "qwen-plus"
+vision_model = "qwen-vl-plus"
+# API key 来自 secrets.local.env 的 QWEN_API_KEY。
+
+[memory]
+# 每个会话默认保留的短期上下文轮数和 token 预算。
+short_term_max_turns = 20
+short_term_max_tokens = 8000
+
+# 长期摘要默认关闭；主人可在主人私聊中开启。
+long_term_summary_enabled = false
+
+[token_quota]
+# 每个群聊、每个白名单好友私聊的每日默认上限（token）。
+default_session_daily_limit = 500000
+
+# 必填：机器人全局每日上限（token），必须大于 0。
+# 0 表示未配置；此时不得发起任何模型调用。
+global_daily_limit = 0
+
+# 每日用量按该时区的自然日 00:00 重置。
+reset_timezone = "Asia/Shanghai"
+
+# 以下为需求硬约束，不提供关闭开关：
+# - 主人私聊不受单会话上限限制，但计入全局上限；
+# - 所有模型调用（聊天、视觉理解、改写、摘要等）统一计入额度。
+
+[stickers]
+# 本地表情包库目录。
+directory = "data/stickers"
+
+# 本地库没有合适匹配时，是否允许联网搜索、下载并直接使用。
+online_search_enabled = true
+
+# 每条回复最多发送的表情包数量。
+max_per_reply = 1
+
+# 同一会话的冷却时间（秒）。
+cooldown_seconds = 60
+
+# 本地匹配阈值；按实际打分方式调整。
+match_threshold = 0.75
+
+# 允许的图片格式和单文件大小上限。
+allowed_formats = ["png", "jpg", "jpeg", "gif", "webp"]
+max_file_bytes = 5242880
+
+# 联网下载只允许保存到该子目录（相对 directory）；不得执行下载的文件。
+download_subdir = "downloads"
+
+# 联网搜索不设来源白名单，但必须硬性过滤法律和 QQ 平台禁止的内容。
+# 搜索服务 API key 如需要，来自 secrets.local.env 的 STICKER_SEARCH_API_KEY。
+
+[host_tools]
+# 宿主工具只能在主人私聊中使用；文件操作默认限制在此工作区。
+workspace_root = 'D:\qqlink'
+
+# 执行命令、写文件、重启机器人、上传本机数据、修改额度
+# 均须二次确认；以下为确认超时时间（秒）。
+confirmation_timeout_seconds = 120
+
+[logging]
+level = "info"
+# 审计记录保存路径；不得包含密钥明文。
+audit_file = "data/audit.jsonl"
+
+[startup]
+# 开机自启动；默认关闭。
+auto_start = false
+# 异常退出自动重启为需求硬约束，始终开启，不提供关闭项。

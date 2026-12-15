@@ -1,0 +1,6 @@
+# 本机配置与密钥
+config.local.toml
+secrets.local.env
+
+# 运行时数据（上下文、摘要、用量、日志、审计、表情包下载等）
+data/
