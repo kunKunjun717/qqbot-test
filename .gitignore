@@ -12,3 +12,6 @@ __pycache__/
 .venv/
 venv/
 *.tmp
+
+# 本地报告文档（不推送）
+QQ小号机器人项目报告.docx
