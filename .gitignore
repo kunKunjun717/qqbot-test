@@ -4,3 +4,11 @@ secrets.local.env
 
 # 运行时数据（上下文、摘要、用量、日志、审计、表情包下载等）
 data/
+
+# Python 运行产物
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.tmp

@@ -1,0 +1,17 @@
+# scripts：Windows 辅助脚本
+
+日常一般不需要手动运行；双击根目录的批处理文件即可。
+
+| 脚本 | 作用 |
+| --- | --- |
+| `start-all.ps1` | 一键启动：检查 SnowCat / OneBot，必要时启动并等待 `127.0.0.1:3001` 监听，再启动机器人（由 `一键启动.bat` 调用） |
+| `secure-local-files.ps1` | 收紧 `config.local.toml` 与 `secrets.local.env` 的 Windows 文件权限，只允许当前用户读取 |
+| `install-autostart.ps1` | 安装/移除登录开机自启动计划任务（默认关闭，可选） |
+
+用法示例：
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\secure-local-files.ps1
+powershell -ExecutionPolicy Bypass -File scripts\install-autostart.ps1
+powershell -ExecutionPolicy Bypass -File scripts\install-autostart.ps1 -Remove
+```

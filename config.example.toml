@@ -13,7 +13,7 @@ schema_version = 1
 [secrets]
 # 程序从该文件读取以下环境变量：
 #   DEEPSEEK_API_KEY、QWEN_API_KEY、ONEBOT_ACCESS_TOKEN、
-#   STICKER_SEARCH_API_KEY（可选）
+#   WEB_SEARCH_API_KEY（已不需要，保留仅为兼容旧配置）
 # 密钥真实值只写在该文件中，不写进本配置。
 env_file = "secrets.local.env"
 
@@ -107,9 +107,6 @@ reset_timezone = "Asia/Shanghai"
 # 本地表情包库目录。
 directory = "data/stickers"
 
-# 本地库没有合适匹配时，是否允许联网搜索、下载并直接使用。
-online_search_enabled = true
-
 # 每条回复最多发送的表情包数量。
 max_per_reply = 1
 
@@ -123,11 +120,14 @@ match_threshold = 0.75
 allowed_formats = ["png", "jpg", "jpeg", "gif", "webp"]
 max_file_bytes = 5242880
 
-# 联网下载只允许保存到该子目录（相对 directory）；不得执行下载的文件。
-download_subdir = "downloads"
+# 表情包只来自本地库（含 QQ 收到的表情自动入库），不联网搜索或下载网络图片。
 
-# 联网搜索不设来源白名单，但必须硬性过滤法律和 QQ 平台禁止的内容。
-# 搜索服务 API key 如需要，来自 secrets.local.env 的 STICKER_SEARCH_API_KEY。
+[web]
+# 联网信息查询（天气、历史上的今天、公开文本搜索）；默认关闭。
+# 开启后仅在需要外部信息时查询公开文本，不搜索、下载或发送网络图片。
+enabled = false
+# 单次联网查询超时（秒）。
+timeout_seconds = 15
 
 [host_tools]
 # 宿主工具只能在主人私聊中使用；文件操作默认限制在此工作区。
